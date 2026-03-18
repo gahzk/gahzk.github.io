@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Gabriel Oliveira — Suporte de TI & Redes</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+
+    :root {
+
+      --bg: #0a0c0f;
+
+      --surface: #111418;
+
+      --surface2: #181d22;
+
+      --border: #1e2530;
+
+      --accent: #00e5ff;
+
+      --accent2: #39ff90;
+
+      --accent3: #ff6b35;
+
+      --text: #e8ecf0;
+
+      --muted: #5a6475;
+
+      --mono: 'Space Mono', monospace;
+
+      --display: 'Syne', sans-serif;
+
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+
+      background: var(--bg);
+
+      color: var(--text);
+
+      font-family: var(--display);
+
+      overflow-x: hidden;
+
+    }
+
+    /* CURSOR */
+
+    body { cursor: none; }
+
+    #cursor {
+
+      width: 12px; height: 12px;
+
+      background: var(--accent);
+
+      border-radius: 50%;
+
+      position: fixed;
+
+      pointer-events: none;
+
+      z-index: 9999;
+
+      transition: transform 0.15s ease, background 0.2s;
+
+      mix-blend-mode: screen;
+
+    }
+
+    #cursor-ring {
+
+      width: 36px; height: 36px;
+
+      border: 1px solid var(--accent);
+
+      border-radius: 50%;
+
+      position: fixed;
+
+      pointer-events: none;
+
+      z-index: 9998;
+
+      transition: transform 0.4s ease, width 0.2s, height 0.2s, opacity 0.2s;
+
+      mix-blend-mode: screen;
+
+      opacity: 0.5;
+
+    }
+
+    /* NOISE OVERLAY */
+
+    body::before {
+
+      content: '';
+
+      position: fixed;
+
+      inset: 0;
+
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+
+      pointer-events: none;
+
+      z-index: 9990;
+
+      opacity: 0.3;
+
+    }
+
+    /* NAV */
+
+    nav {
+
+      position: fixed;
+
+      top: 0; left: 0; right: 0;
+
+      z-index: 100;
+
+      padding: 20px 48px;
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      background: linear-gradient(to bottom, rgba(10,12,15,0.95), transparent);
+
+      backdrop-filter: blur(8px);
+
+    }
+
+    .nav-logo {
+
+      font-family: var(--mono);
+
+      font-size: 13px;
+
+      color: var(--accent);
+
+      letter-spacing: 0.15em;
+
+      text-transform: uppercase;
+
+    }
+
+    .nav-links {
+
+      display: flex;
+
+      gap: 32px;
+
+      list-style: none;
+
+    }
+
+    .nav-links a {
+
+      font-family: var(--mono);
+
+      font-size: 11px;
+
+      color: var(--muted);
+
+      text-decoration: none;
+
+      letter-spacing: 0.12em;
+
+      text-transform: uppercase;
+
+      transition: color 0.2s;
+
+      position: relative;
+
+    }
+
+    .nav-links a::after {
+
+      content: '';
+
+      position: absolute;
+
+      bottom: -3px; left: 0;
+
+      width: 0; height: 1px;
+
+      background: var(--accent);
+
+      transition: width 0.3s ease;
+
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-links a:hover::after { width: 100%; }
+
+    /* HERO */
+
+    #hero {
+
+      min-height: 100vh;
+
+      display: flex;
+
+      flex-direction: column;
+
+      justify-content: center;
+
+      padding: 120px 48px 80px;
+
+      position: relative;
+
+      overflow: hidden;
+
+    }
+
+    .hero-grid {
+
+      position: absolute;
+
+      inset: 0;
+
+      background-image:
+
+        linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+
+        linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+
+      background-size: 60px 60px;
+
+      animation: gridShift 20s linear infinite;
+
+    }
+
+    @keyframes gridShift {
+
+      0% { background-position: 0 0; }
+
+      100% { background-position: 60px 60px; }
+
+    }
+
+    .hero-orb {
+
+      position: absolute;
+
+      width: 500px; height: 500px;
+
+      border-radius: 50%;
+
+      background: radial-gradient(circle, rgba(0,229,255,0.08) 0%, transparent 70%);
+
+      top: -100px; right: -100px;
+
+      animation: pulse 6s ease-in-out infinite;
+
+    }
+
+    .hero-orb2 {
+
+      position: absolute;
+
+      width: 300px; height: 300px;
+
+      border-radius: 50%;
+
+      background: radial-gradient(circle, rgba(57,255,144,0.05) 0%, transparent 70%);
+
+      bottom: 50px; left: -50px;
+
+      animation: pulse 8s ease-in-out infinite reverse;
+
+    }
+
+    @keyframes pulse {
+
+      0%, 100% { transform: scale(1); opacity: 1; }
+
+      50% { transform: scale(1.1); opacity: 0.7; }
+
+    }
+
+    .hero-label {
+
+      font-family: var(--mono);
+
+      font-size: 11px;
+
+      color: var(--accent);
+
+      letter-spacing: 0.3em;
+
+      text-transform: uppercase;
+
+      margin-bottom: 24px;
+
+      opacity: 0;
+
+      animation: fadeUp 0.8s 0.2s forwards;
+
+    }
+
+    .hero-name {
+
+      font-size: clamp(52px, 8vw, 96px);
+
+      font-weight: 800;
+
+      line-height: 0.95;
+
+      letter-spacing: -0.03em;
+
+      margin-bottom: 8px;
+
+      opacity: 0;
+
+      animation: fadeUp 0.8s 0.4s forwards;
+
+    }
+
+    .hero-name span {
+
+      display: block;
+
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent2) 100%);
+
+      -webkit-background-clip: text;
+
+      -webkit-text-fill-color: transparent;
+
+      background-clip: text;
+
+    }
+
+    .hero-title {
+
+      font-size: clamp(16px, 2.5vw, 22px);
+
+      font-weight: 400;
+
+      color: var(--muted);
+
+      margin-bottom: 40px;
+
+      letter-spacing: 0.05em;
+
+      opacity: 0;
+
+      animation: fadeUp 0.8s 0.6s forwards;
+
+    }
+
+    .hero-desc {
+
+      max-width: 520px;
+
+      font-size: 16px;
+
+      line-height: 1.7;
+
+      color: rgba(232,236,240,0.7);
+
+      margin-bottom: 48px;
+
+      opacity: 0;
+
+      animation: fadeUp 0.8s 0.8s forwards;
+
+    }
+
+    .hero-actions {
+
+      display: flex;
+
+      gap: 16px;
+
+      flex-wrap: wrap;
+
+      opacity: 0;
+
+      animation: fadeUp 0.8s 1s forwards;
+
+    }
+
+    .btn-primary {
+
+      padding: 14px 32px;
+
+      background: var(--accent);
+
+      color: var(--bg);
+
+      font-family: var(--mono);
+
+      font-size: 12px;
+
+      font-weight: 700;
+
+      letter-spacing: 0.15em;
+
+      text-transform: uppercase;
+
+      text-decoration: none;
+
+      border: none;
+
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+
+      transition: background 0.2s, transform 0.2s;
+
+    }
+
+    .btn-primary:hover {
+
+      background: var(--accent2);
+
+      transform: translateY(-2px);
+
+    }
+
+    .btn-ghost {
+
+      padding: 14px 32px;
+
+      background: transparent;
+
+      color: var(--accent);
+
+      font-family: var(--mono);
+
+      font-size: 12px;
+
+      font-weight: 700;
+
+      letter-spacing: 0.15em;
+
+      text-transform: uppercase;
+
+      text-decoration: none;
+
+      border: 1px solid var(--border);
+
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+
+      transition: border-color 0.2s, transform 0.2s;
+
+    }
+
+    .btn-ghost:hover {
+
+      border-color: var(--accent);
+
+      transform: translateY(-2px);
+
+    }
+
+    /* STATUS BADGE */
+
+    .status-badge {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 8px;
+
+      padding: 8px 16px;
+
+      background: rgba(57,255,144,0.08);
+
+      border: 1px solid rgba(57,255,144,0.2);
+
+      font-family: var(--mono);
+
+      font-size: 11px;
+
+      color: var(--accent2);
+
+      letter-spacing: 0.1em;
+
+      margin-bottom: 32px;
+
+      opacity: 0;
+
+      animation: fadeUp 0.8s 0.3s forwards;
+
+    }
+
+    .status-dot {
+
+      width: 7px; height: 7px;
+
+      background: var(--accent2);
+
+      border-radius: 50%;
+
+      animation: blink 1.5s ease-in-out infinite;
+
+    }
+
+    @keyframes blink {
+
+      0%, 100% { opacity: 1; }
+
+      50% { opacity: 0.2; }
+
+    }
+
+    @keyframes fadeUp {
+
+      from { opacity: 0; transform: translateY(24px); }
+
+      to { opacity: 1; transform: translateY(0); }
+
+    }
+
+    /* SCROLL INDICATOR */
+
+    .scroll-hint {
+
+      position: absolute;
+
+      bottom: 32px; left: 48px;
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 12px;
+
+      font-family: var(--mono);
+
+      font-size: 10px;
+
+      color: var(--muted);
+
+      letter-spacing: 0.2em;
+
+      text-transform: uppercase;
+
+      opacity: 0;
+
+      animation: fadeUp 0.8s 1.4s forwards;
+
+    }
+
+    .scroll-line {
+
+      width: 40px; height: 1px;
+
+      background: linear-gradient(to right, var(--accent), transparent);
+
+    }
+
+    /* SECTION BASE */
+
+    section {
+
+      padding: 100px 48px;
+
+      max-width: 1100px;
+
+      margin: 0 auto;
+
+    }
+
+    .section-header {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 16px;
+
+      margin-bottom: 64px;
+
+    }
+
+    .section-num {
+
+      font-family: var(--mono);
+
+      font-size: 11px;
+
+      color: var(--accent);
+
+      letter-spacing: 0.2em;
+
+    }
+
+    .section-title {
+
+      font-size: clamp(28px, 4vw, 44px);
+
+      font-weight: 800;
+
+      letter-spacing: -0.02em;
+
+    }
+
+    .section-line {
+
+      flex: 1;
+
+      height: 1px;
+
+      background: linear-gradient(to right, var(--border), transparent);
+
+    }
+
+    /* SKILLS */
+
+    #skills { padding-top: 60px; }
+
+    .skills-grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
+      gap: 2px;
+
+    }
+
+    .skill-card {
+
+      background: var(--surface);
+
+      padding: 32px;
+
+      border: 1px solid var(--border);
+
+      position: relative;
+
+      overflow: hidden;
+
+      transition: border-color 0.3s, transform 0.3s;
+
+      opacity: 0;
+
+      transform: translateY(20px);
+
+    }
+
+    .skill-card.visible {
+
+      animation: fadeUp 0.6s forwards;
+
+    }
+
+    .skill-card::before {
+
+      content: '';
+
+      position: absolute;
+
+      top: 0; left: 0; right: 0;
+
+      height: 2px;
+
+      background: linear-gradient(to right, var(--accent), var(--accent2));
+
+      transform: scaleX(0);
+
+      transform-origin: left;
+
+      transition: transform 0.4s ease;
+
+    }
+
+    .skill-card:hover {
+
+      border-color: rgba(0,229,255,0.2);
+
+      transform: translateY(-4px);
+
+    }
+
+    .skill-card:hover::before { transform: scaleX(1); }
+
+    .skill-icon {
+
+      font-size: 28px;
+
+      margin-bottom: 16px;
+
+    }
+
+    .skill-name {
+
+      font-size: 14px;
+
+      font-weight: 700;
+
+      letter-spacing: 0.05em;
+
+      text-transform: uppercase;
+
+      margin-bottom: 8px;
+
+      color: var(--text);
+
+    }
+
+    .skill-tags {
+
+      display: flex;
+
+      flex-wrap: wrap;
+
+      gap: 6px;
+
+      margin-top: 12px;
+
+    }
+
+    .skill-tag {
+
+      font-family: var(--mono);
+
+      font-size: 10px;
+
+      color: var(--accent);
+
+      background: rgba(0,229,255,0.06);
+
+      border: 1px solid rgba(0,229,255,0.12);
+
+      padding: 3px 8px;
+
+      letter-spacing: 0.05em;
+
+    }
+
+    .skill-desc {
+
+      font-size: 13px;
+
+      color: var(--muted);
+
+      line-height: 1.6;
+
+    }
+
+    /* EXPERIENCE */
+
+    .timeline {
+
+      position: relative;
+
+      padding-left: 32px;
+
+    }
+
+    .timeline::before {
+
+      content: '';
+
+      position: absolute;
+
+      left: 0; top: 8px; bottom: 0;
+
+      width: 1px;
+
+      background: linear-gradient(to bottom, var(--accent), var(--border));
+
+    }
+
+    .timeline-item {
+
+      position: relative;
+
+      margin-bottom: 56px;
+
+      opacity: 0;
+
+      transform: translateX(-20px);
+
+    }
+
+    .timeline-item.visible {
+
+      animation: slideIn 0.6s forwards;
+
+    }
+
+    @keyframes slideIn {
+
+      to { opacity: 1; transform: translateX(0); }
+
+    }
+
+    .timeline-dot {
+
+      position: absolute;
+
+      left: -38px;
+
+      top: 6px;
+
+      width: 12px; height: 12px;
+
+      background: var(--bg);
+
+      border: 2px solid var(--accent);
+
+      border-radius: 50%;
+
+      transition: background 0.3s;
+
+    }
+
+    .timeline-item:hover .timeline-dot {
+
+      background: var(--accent);
+
+    }
+
+    .timeline-period {
+
+      font-family: var(--mono);
+
+      font-size: 11px;
+
+      color: var(--accent);
+
+      letter-spacing: 0.15em;
+
+      margin-bottom: 8px;
+
+    }
+
+    .timeline-role {
+
+      font-size: 20px;
+
+      font-weight: 700;
+
+      margin-bottom: 4px;
+
+      letter-spacing: -0.01em;
+
+    }
+
+    .timeline-company {
+
+      font-size: 14px;
+
+      color: var(--muted);
+
+      margin-bottom: 20px;
+
+      font-family: var(--mono);
+
+    }
+
+    .timeline-points {
+
+      list-style: none;
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 10px;
+
+    }
+
+    .timeline-points li {
+
+      font-size: 14px;
+
+      color: rgba(232,236,240,0.75);
+
+      line-height: 1.6;
+
+      padding-left: 16px;
+
+      position: relative;
+
+    }
+
+    .timeline-points li::before {
+
+      content: '▸';
+
+      position: absolute;
+
+      left: 0;
+
+      color: var(--accent2);
+
+      font-size: 10px;
+
+      top: 3px;
+
+    }
+
+    /* ABOUT / STATS */
+
+    .stats-grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(3, 1fr);
+
+      gap: 2px;
+
+      margin-top: 48px;
+
+    }
+
+    .stat-card {
+
+      background: var(--surface);
+
+      border: 1px solid var(--border);
+
+      padding: 32px 24px;
+
+      text-align: center;
+
+      position: relative;
+
+      overflow: hidden;
+
+      transition: border-color 0.3s;
+
+    }
+
+    .stat-card:hover { border-color: rgba(0,229,255,0.3); }
+
+    .stat-num {
+
+      font-size: 48px;
+
+      font-weight: 800;
+
+      letter-spacing: -0.03em;
+
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+
+      -webkit-background-clip: text;
+
+      -webkit-text-fill-color: transparent;
+
+      background-clip: text;
+
+      line-height: 1;
+
+      margin-bottom: 8px;
+
+    }
+
+    .stat-label {
+
+      font-family: var(--mono);
+
+      font-size: 11px;
+
+      color: var(--muted);
+
+      letter-spacing: 0.15em;
+
+      text-transform: uppercase;
+
+    }
+
+    /* CERT */
+
+    .cert-card {
+
+      background: var(--surface);
+
+      border: 1px solid var(--border);
+
+      padding: 32px;
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 24px;
+
+      transition: border-color 0.3s, transform 0.3s;
+
+      max-width: 520px;
+
+    }
+
+    .cert-card:hover {
+
+      border-color: var(--accent3);
+
+      transform: translateX(8px);
+
+    }
+
+    .cert-icon {
+
+      font-size: 40px;
+
+      flex-shrink: 0;
+
+    }
+
+    .cert-name {
+
+      font-size: 18px;
+
+      font-weight: 700;
+
+      margin-bottom: 4px;
+
+    }
+
+    .cert-issuer {
+
+      font-family: var(--mono);
+
+      font-size: 12px;
+
+      color: var(--accent3);
+
+      letter-spacing: 0.1em;
+
+    }
+
+    .cert-status {
+
+      font-family: var(--mono);
+
+      font-size: 10px;
+
+      color: var(--accent2);
+
+      margin-top: 8px;
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 6px;
+
+    }
+
+    /* CONTACT */
+
+    #contact {
+
+      background: var(--surface);
+
+      border-top: 1px solid var(--border);
+
+      border-bottom: 1px solid var(--border);
+
+      padding: 80px 48px;
+
+      text-align: center;
+
+      position: relative;
+
+      overflow: hidden;
+
+    }
+
+    #contact::before {
+
+      content: '';
+
+      position: absolute;
+
+      top: 50%; left: 50%;
+
+      transform: translate(-50%, -50%);
+
+      width: 600px; height: 300px;
+
+      background: radial-gradient(ellipse, rgba(0,229,255,0.04) 0%, transparent 70%);
+
+      pointer-events: none;
+
+    }
+
+    .contact-title {
+
+      font-size: clamp(32px, 5vw, 56px);
+
+      font-weight: 800;
+
+      letter-spacing: -0.03em;
+
+      margin-bottom: 16px;
+
+    }
+
+    .contact-sub {
+
+      font-family: var(--mono);
+
+      font-size: 13px;
+
+      color: var(--muted);
+
+      letter-spacing: 0.1em;
+
+      margin-bottom: 40px;
+
+    }
+
+    .contact-links {
+
+      display: flex;
+
+      justify-content: center;
+
+      gap: 20px;
+
+      flex-wrap: wrap;
+
+    }
+
+    .contact-link {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 8px;
+
+      padding: 12px 24px;
+
+      background: transparent;
+
+      border: 1px solid var(--border);
+
+      color: var(--text);
+
+      font-family: var(--mono);
+
+      font-size: 12px;
+
+      letter-spacing: 0.08em;
+
+      text-decoration: none;
+
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+
+    }
+
+    .contact-link:hover {
+
+      border-color: var(--accent);
+
+      color: var(--accent);
+
+      transform: translateY(-3px);
+
+    }
+
+    /* FOOTER */
+
+    footer {
+
+      padding: 24px 48px;
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      border-top: 1px solid var(--border);
+
+    }
+
+    footer span {
+
+      font-family: var(--mono);
+
+      font-size: 11px;
+
+      color: var(--muted);
+
+      letter-spacing: 0.1em;
+
+    }
+
+    /* SCROLL REVEAL */
+
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* Mobile fallback - never hide if JS fails */
+
+    @media (max-width: 768px) {
+
+      .reveal { opacity: 1; transform: none; }
+
+      .skill-card { opacity: 1; transform: none; }
+
+      .timeline-item { opacity: 1; transform: none; }
+
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 768px) {
+
+      nav { padding: 16px 24px; }
+
+      .nav-links { display: none; }
+
+      #hero, section, #contact, footer { padding-left: 24px; padding-right: 24px; }
+
+      .stats-grid { grid-template-columns: 1fr; }
+
+      .skills-grid { grid-template-columns: 1fr; }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<div id="cursor"></div>
+
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+
+<nav>
+
+  <div class="nav-logo">GO_DEV</div>
+
+  <ul class="nav-links">
+
+    <li><a href="#skills">Skills</a></li>
+
+    <li><a href="#experience">Experiência</a></li>
+
+    <li><a href="#certs">Certs</a></li>
+
+    <li><a href="#contact">Contato</a></li>
+
+  </ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section id="hero">
+
+  <div class="hero-grid"></div>
+
+  <div class="hero-orb"></div>
+
+  <div class="hero-orb2"></div>
+
+  <div class="status-badge">
+
+    <div class="status-dot"></div>
+
+    Disponível para oportunidades
+
+  </div>
+
+  <div class="hero-label">// Portfólio Profissional</div>
+
+  <h1 class="hero-name">
+
+    Gabriel<br/>
+
+    <span>Oliveira</span>
+
+  </h1>
+
+  <div class="hero-title">Suporte de TI · Redes N1/N2 · Ciência da Computação</div>
+
+  <p class="hero-desc">
+
+    Especialista em suporte técnico presencial e remoto com sólida base em redes, Windows e infraestrutura. 
+
+    Cursando Bacharelado em Ciência da Computação, certificado CCNA 1 e sempre buscando otimizar processos com tecnologia.
+
+  </p>
+
+  <div class="hero-actions">
+
+    <a href="https://github.com/gahzk" target="_blank" class="btn-primary">Ver GitHub</a>
+
+    <a href="#contact" class="btn-ghost">Entre em Contato</a>
+
+  </div>
+
+  <div class="scroll-hint">
+
+    <div class="scroll-line"></div>
+
+    scroll para explorar
+
+  </div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills" style="max-width:1100px; margin:0 auto;">
+
+  <div class="section-header reveal">
+
+    <span class="section-num">01</span>
+
+    <h2 class="section-title">Competências</h2>
+
+    <div class="section-line"></div>
+
+  </div>
+
+  <div class="skills-grid">
+
+    <div class="skill-card reveal">
+
+      <div class="skill-icon">🖥️</div>
+
+      <div class="skill-name">Suporte N1/N2</div>
+
+      <div class="skill-desc">Atendimento presencial e remoto, diagnóstico, priorização, acompanhamento e documentação de incidentes com foco em continuidade operacional.</div>
+
+      <div class="skill-tags">
+
+        <span class="skill-tag">GLPI</span>
+
+        <span class="skill-tag">Zendesk</span>
+
+        <span class="skill-tag">SLA</span>
+
+        <span class="skill-tag">Troubleshooting</span>
+
+      </div>
+
+    </div>
+
+    <div class="skill-card reveal">
+
+      <div class="skill-icon">🌐</div>
+
+      <div class="skill-name">Redes</div>
+
+      <div class="skill-desc">Configuração e troubleshooting de redes TCP/IP, gerenciamento de DNS, DHCP, gateway e infraestrutura física e lógica.</div>
+
+      <div class="skill-tags">
+
+        <span class="skill-tag">TCP/IP</span>
+
+        <span class="skill-tag">IPv4</span>
+
+        <span class="skill-tag">DNS/DHCP</span>
+
+        <span class="skill-tag">CCNA</span>
+
+      </div>
+
+    </div>
+
+    <div class="skill-card reveal">
+
+      <div class="skill-icon">🪟</div>
+
+      <div class="skill-name">Windows</div>
+
+      <div class="skill-desc">Instalação, configuração de drivers, gestão de usuários, políticas de grupo, backup/restauração e otimização de estações.</div>
+
+      <div class="skill-tags">
+
+        <span class="skill-tag">AD</span>
+
+        <span class="skill-tag">GPO</span>
+
+        <span class="skill-tag">Backup</span>
+
+        <span class="skill-tag">Drivers</span>
+
+      </div>
+
+    </div>
+
+    <div class="skill-card reveal">
+
+      <div class="skill-icon">🔧</div>
+
+      <div class="skill-name">Hardware</div>
+
+      <div class="skill-desc">Montagem, manutenção preventiva e corretiva, limpeza, diagnóstico e troca de componentes com histórico documentado.</div>
+
+      <div class="skill-tags">
+
+        <span class="skill-tag">Montagem</span>
+
+        <span class="skill-tag">Diagnóstico</span>
+
+        <span class="skill-tag">Manutenção</span>
+
+      </div>
+
+    </div>
+
+    <div class="skill-card reveal">
+
+      <div class="skill-icon">🖨️</div>
+
+      <div class="skill-name">Impressoras</div>
+
+      <div class="skill-desc">Suporte completo a impressoras e periféricos: drivers, filas de impressão, testes, ajustes e orientação ao usuário final.</div>
+
+      <div class="skill-tags">
+
+        <span class="skill-tag">Drivers</span>
+
+        <span class="skill-tag">Filas</span>
+
+        <span class="skill-tag">Periféricos</span>
+
+      </div>
+
+    </div>
+
+    <div class="skill-card reveal">
+
+      <div class="skill-icon">⚡</div>
+
+      <div class="skill-name">Processos & IA</div>
+
+      <div class="skill-desc">Implantação de políticas via Microsoft Teams, melhoria de fluxos com métodos ágeis e uso estratégico de IA para ganho de eficiência.</div>
+
+      <div class="skill-tags">
+
+        <span class="skill-tag">Teams</span>
+
+        <span class="skill-tag">Ágil</span>
+
+        <span class="skill-tag">IA</span>
+
+        <span class="skill-tag">Automação</span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="stats-grid" style="margin-top:48px;">
+
+    <div class="stat-card reveal">
+
+      <div class="stat-num">2+</div>
+
+      <div class="stat-label">Anos de Experiência</div>
+
+    </div>
+
+    <div class="stat-card reveal">
+
+      <div class="stat-num">N2</div>
+
+      <div class="stat-label">Nível de Suporte</div>
+
+    </div>
+
+    <div class="stat-card reveal">
+
+      <div class="stat-num">1</div>
+
+      <div class="stat-label">Certificação Cisco</div>
+
+    </div>
+
+  </div>
+
+</section>
+<!-- EXPERIENCE -->
+<section id="experience" style="max-width:1100px; margin:0 auto;">
+  <div class="section-header reveal">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Experiência</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">ABR 2025 — ATUAL</div>
+      <div class="timeline-role">Assistente Administrativo — Suporte de TI</div>
+      <div class="timeline-company">REDE ADVENTISTA DE EDUCAÇÃO</div>
+      <ul class="timeline-points">
+        <li>Atendimento presencial e remoto com foco em resolução de incidentes e continuidade das operações.</li>
+        <li>Registro e acompanhamento de chamados em GLPI/Zendesk, organização de prioridades e retorno ao solicitante.</li>
+        <li>Suporte completo a Windows: instalação, configuração, drivers, usuários, políticas, backup e rede.</li>
+        <li>Suporte a impressoras e periféricos: drivers, filas de impressão, validações e orientações ao usuário.</li>
+        <li>Implantação de políticas de controle/acesso via Microsoft Teams; melhoria de processos com métodos ágeis e IA.</li>
+        <li>Volume médio de 2–3 atendimentos/dia (Windows, impressoras e incidentes de infraestrutura).</li>
+      </ul>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">MAR 2024 — MAR 2025</div>
+      <div class="timeline-role">Jovem Aprendiz — Apoio Operacional</div>
+      <div class="timeline-company">REDE ADVENTISTA DE EDUCAÇÃO</div>
+      <ul class="timeline-points">
+        <li>Apoio a rotinas administrativas e organização de demandas, garantindo cumprimento de prazos.</li>
+        <li>Controle e atualização de informações no Office, apoiando registro e acompanhamento de atividades da equipe.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CERTS & FORMAÇÃO -->
+<section id="certs" style="max-width:1100px; margin:0 auto;">
+  <div class="section-header reveal">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Formação & Certificações</h2>
+    <div class="section-line"></div>
+  </div>
+  <div style="display:flex; flex-direction:column; gap:16px;">
+    <div class="cert-card reveal">
+      <div class="cert-icon">🎓</div>
+      <div>
+        <div class="cert-name">Bacharelado em Ciência da Computação</div>
+        <div class="cert-issuer">UNINOVE</div>
+        <div class="cert-status"><span class="status-dot" style="width:6px;height:6px;"></span> Em andamento</div>
+      </div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-icon">🔒</div>
+      <div>
+        <div class="cert-name">CCNA 1 — Introduction to Networks</div>
+        <div class="cert-issuer">CISCO NETWORKING ACADEMY</div>
+        <div class="cert-status" style="color:var(--accent);">✓ Concluído</div>
+      </div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-icon">🏫</div>
+      <div>
+        <div class="cert-name">Ensino Médio</div>
+        <div class="cert-issuer">COLÉGIO ADVENTISTA</div>
+        <div class="cert-status" style="color:var(--accent);">✓ Concluído</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div id="contact">
+  <h2 class="contact-title reveal">Vamos <span style="background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">conversar</span>?</h2>
+  <p class="contact-sub reveal">Aberto a novas oportunidades em TI, Redes e Infraestrutura</p>
+  <div class="contact-links reveal">
+    <a href="mailto:gabrieloliveirasantos2006@outlook.com" class="contact-link">
+      ✉ gabrieloliveirasantos2006@outlook.com
+    </a>
+    <a href="https://linkedin.com/in/gabrieloliveirasantos2006" target="_blank" class="contact-link">
+      💼 LinkedIn
+    </a>
+    <a href="https://github.com/gahzk" target="_blank" class="contact-link">
+      ⌨ GitHub
+    </a>
+    <a href="tel:+5511954475367" class="contact-link">
+      📱 (11) 95447-5367
+    </a>
+  </div>
+</div>
+
+<footer>
+  <span>© 2025 Gabriel Oliveira</span>
+  <span>São Paulo — SP · Brasil</span>
+</footer>
+
+<script>
+  // CUSTOM CURSOR
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animateCursor() {
+    cursor.style.transform = `translate(${mx - 6}px, ${my - 6}px)`;
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform += ' scale(1.8)';
+      ring.style.width = '56px';
+      ring.style.height = '56px';
+      ring.style.opacity = '0.8';
+    });
+    el.addEventListener('mouseleave', () => {
+      ring.style.width = '36px';
+      ring.style.height = '36px';
+      ring.style.opacity = '0.5';
+    });
+  });
+
+  // SCROLL REVEAL
+  const isMobile = window.innerWidth <= 768;
+  if (!isMobile) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  } else {
+    // On mobile, show everything immediately
+    document.querySelectorAll('.reveal, .skill-card, .timeline-item').forEach(el => {
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+    });
+  }
+
+  // GLITCH on name hover
+  const heroName = document.querySelector('.hero-name');
+  if (heroName) {
+    heroName.addEventListener('mouseenter', () => {
+      heroName.style.filter = 'drop-shadow(2px 0 0 cyan) drop-shadow(-2px 0 0 #ff6b35)';
+      setTimeout(() => heroName.style.filter = '', 300);
+    });
+  }
+</script>
+
+</body>
+</html>
